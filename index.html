@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#06172b">
     <meta name="description" content="拆开一封来自 mio 的圣诞明信片，走进一棵由光构成的粒子圣诞树。">
-    <meta property="og:title" content="For kkk · 极光启封">
+    <meta property="og:title" content="极光启封 · 来自mio的圣诞明信片">
     <meta property="og:description" content="你收到了来自mio的祝福。点击拆开这封会发光的圣诞明信片。">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://mio-jpg.github.io/kkk-christmas/social-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>For kkk · 极光启封</title>
+    <title>极光启封 · 来自mio的圣诞明信片</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -359,6 +359,19 @@
         .recipient-input::selection {
             color: #fff9ec;
             background: #b7233e;
+        }
+
+        .recipient-input::placeholder {
+            color: rgba(98, 36, 31, .46);
+            opacity: 1;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .recipient-input.needs-name {
+            border-bottom-color: #b7233e;
+            background: rgba(255, 249, 236, .46);
+            box-shadow: 0 0 0 4px rgba(255, 249, 236, .18);
         }
 
         .recipient-input:focus {
@@ -1101,10 +1114,15 @@
             }
 
             .chrome-actions .share-label {
-                display: none;
+                display: inline;
             }
 
-            .chrome-actions .glass-pill {
+            .chrome-actions #shareSceneButton {
+                width: auto;
+                padding: 0 13px;
+            }
+
+            .chrome-actions .icon-only {
                 width: 44px;
                 padding: 0;
             }
@@ -1192,7 +1210,7 @@
         <header class="gate-bar">
             <div class="gate-wordmark">
                 <span class="tiny-star" aria-hidden="true">✦</span>
-                <span>for kkk</span>
+                <span>for you</span>
                 <span class="wordmark-tail"> · Christmas light letter</span>
             </div>
             <button id="sharePostcardButton" class="glass-pill" type="button" onclick="shareExperience()" aria-label="分享这张明信片">
@@ -1204,14 +1222,14 @@
         <div class="postcard-stage">
             <div class="postcard-center">
                 <div id="postcardTrigger" class="postcard-wrap">
-                    <canvas id="postcardCanvas" class="postcard-canvas" width="720" height="1100" role="img" aria-label="写有 For kkk 的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。"></canvas>
+                    <canvas id="postcardCanvas" class="postcard-canvas" width="720" height="1100" role="img" aria-label="一张等待写下收件人名字的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。"></canvas>
                     <div class="postcard-sleeve">
                         <div class="sleeve-kicker">A little light for you</div>
                         <div class="sleeve-rule"></div>
                         <div class="wax-seal">M</div>
                         <div class="sleeve-recipient">
                             <span class="recipient-prefix">致</span>
-                            <input id="recipientName" class="recipient-input" type="text" value="kkk" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="收件人的名字，点按后输入名字">
+                            <input id="recipientName" class="recipient-input" type="text" value="" placeholder="你的名字" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="收件人的名字，点按后输入名字">
                             <svg class="recipient-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
                         </div>
                         <div class="sleeve-note">点名字，写下你的名字</div>
@@ -1333,13 +1351,13 @@
         <main class="canvas-area">
             <div class="scene-chrome">
                 <div class="scene-brand">
-                    <h2 id="sceneRecipientTitle">For kkk</h2>
+                    <h2 id="sceneRecipientTitle">For you</h2>
                     <p>你收到了来自mio的祝福。</p>
                 </div>
                 <div class="chrome-actions">
                     <button id="shareSceneButton" class="glass-pill" type="button" onclick="shareExperience()" aria-label="分享这个圣诞页面">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"></path></svg>
-                        <span class="share-label">分享链接</span>
+                        <span class="share-label">分享</span>
                     </button>
                     <button class="glass-pill icon-only" type="button" onclick="replayPostcard()" aria-label="重新观看明信片" title="重看明信片">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -1469,21 +1487,41 @@
         function getRecipientName() {
             const input = document.getElementById('recipientName');
             const clean = (input && input.value ? input.value : '').trim().replace(/\s+/g, ' ');
-            return clean || 'kkk';
+            return clean || '朋友';
+        }
+
+        function hasRecipientName() {
+            const input = document.getElementById('recipientName');
+            return Boolean(input && input.value && input.value.trim());
         }
 
         function updateRecipientName() {
             const input = document.getElementById('recipientName');
             const rawLength = Array.from(input.value || '').length;
+            const named = hasRecipientName();
+            input.classList.toggle('needs-name', !named);
             input.style.fontSize = rawLength > 9 ? '25px' : rawLength > 6 ? '31px' : '';
             input.style.width = rawLength > 6 ? '230px' : '190px';
             const recipient = getRecipientName();
             drawPostcardArtwork();
             const sceneTitle = document.getElementById('sceneRecipientTitle');
-            if (sceneTitle) sceneTitle.textContent = 'For ' + recipient;
+            if (sceneTitle) sceneTitle.textContent = named ? 'For ' + recipient : 'For you';
             const canvas = document.getElementById('postcardCanvas');
-            if (canvas) canvas.setAttribute('aria-label', `写有 For ${recipient} 的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。`);
-            document.title = `For ${recipient} · 极光启封`;
+            if (canvas) {
+                canvas.setAttribute(
+                    'aria-label',
+                    named
+                        ? `写有 For ${recipient} 的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。`
+                        : '一张等待写下收件人名字的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。'
+                );
+            }
+            document.title = named ? `For ${recipient} · 极光启封` : '极光启封 · 来自mio的圣诞明信片';
+            try {
+                const shareUrl = new URL(window.location.href);
+                if (named) shareUrl.searchParams.set('to', recipient);
+                else shareUrl.searchParams.delete('to');
+                window.history.replaceState(null, '', shareUrl.pathname + shareUrl.search + shareUrl.hash);
+            } catch (_) {}
         }
 
         function drawPostcardArtwork() {
@@ -1715,6 +1753,19 @@
             });
         }
 
+        (() => {
+            try {
+                const requestedName = new URLSearchParams(window.location.search).get('to');
+                if (requestedName) {
+                    const clean = requestedName.trim().slice(0, 12);
+                    if (clean) {
+                        document.getElementById('recipientName').value = clean;
+                        updateRecipientName();
+                    }
+                }
+            } catch (_) {}
+        })();
+        updateRecipientName();
         loadPostcardPhoto();
 
         // ───────────────────────── Generative tree parameters and state ─────────────────────────
@@ -2056,11 +2107,11 @@
             const effectiveBase = width < 620 ? params.particleCount * 0.86 : params.particleCount;
             const targetCount = Math.max(1500, Math.round(effectiveBase));
 
-            const ornamentCount = Math.round(52 * targetCount / 3600);
+            const ornamentCount = 0;
             const garlandCount = Math.round(targetCount * 0.085);
             const trunkCount = Math.round(82 * targetCount / 3600);
             const groundCount = Math.round(48 * targetCount / 3600);
-            const snowCount = Math.round(78 * targetCount / 3600);
+            const snowCount = Math.round(180 * targetCount / 3600);
             const moteCount = Math.round(36 * targetCount / 3600);
             const fixedOthers = ornamentCount + garlandCount + trunkCount + groundCount + snowCount + moteCount;
             const needleCount = Math.max(700, targetCount - fixedOthers);
@@ -2125,16 +2176,6 @@
                 particles.push(createParticle(x, y, z, 'ornament', colorIndex, size, alpha, 0.45 + random() * 0.25));
             }
 
-            // Solid, high-saturation ground decorations built from the same spherical particles.
-            const decorFloorY = TREE.bottomY - 0.375;
-            const decorScale = targetCount / 3600;
-            addGiftBoxParticles(-0.61, 0.39, decorFloorY, 0.285, 0.225, 0.235, 0, 8, Math.max(72, Math.round(120 * decorScale)));
-            addGiftBoxParticles(0.63, 0.37, decorFloorY, 0.310, 0.270, 0.250, 2, 6, Math.max(80, Math.round(138 * decorScale)));
-            addGiftBoxParticles(0.31, 0.69, decorFloorY, 0.205, 0.165, 0.185, 3, 1, Math.max(52, Math.round(84 * decorScale)));
-            addGiftBoxParticles(-0.34, 0.68, decorFloorY, 0.225, 0.185, 0.195, 4, 2, Math.max(58, Math.round(92 * decorScale)));
-            addCandyCaneParticles(-0.86, 0.32, decorFloorY, 1.00, 1, Math.max(40, Math.round(56 * decorScale)));
-            addCandyCaneParticles(0.87, 0.24, decorFloorY, 1.02, -1, Math.max(40, Math.round(56 * decorScale)));
-
             // Warm trunk particles.
             for (let index = 0; index < trunkCount; index++) {
                 const angle = random(TAU);
@@ -2166,11 +2207,11 @@
                 const x = random(-2.05, 2.05);
                 const baseY = random(-1.28, 2.55);
                 const z = random(-1.45, 1.45);
-                const colorIndex = [6, 3, 0, 1][Math.floor(random() * 4)];
-                const size = 0.048 + random() * 0.070;
-                const alpha = kindAlpha('snow') * (0.52 + random() * 0.46);
+                const colorIndex = 6;
+                const size = 0.032 + Math.pow(random(), 1.45) * 0.057;
+                const alpha = 0.60 + random() * 0.32;
                 const particle = createParticle(x, baseY, z, 'snow', colorIndex, size, alpha, 0.14 + random() * 0.40);
-                particle.driftSpeed = 0.08 + random() * 0.13;
+                particle.driftSpeed = 0.19 + random() * 0.30;
                 particles.push(particle);
             }
 
@@ -2335,6 +2376,52 @@
             };
         }
 
+        function drawWhiteSpiralLines(context, time, pulseStrength = 0) {
+            const strands = 2;
+            const turns = 2.35;
+            const steps = 232;
+            context.save();
+            context.globalCompositeOperation = 'lighter';
+            context.lineCap = 'round';
+            context.lineJoin = 'round';
+
+            for (let strand = 0; strand < strands; strand++) {
+                let previous = null;
+                for (let index = 0; index <= steps; index++) {
+                    const progress = index / steps;
+                    const h = 0.028 + progress * 0.910;
+                    const angle = strand * Math.PI + progress * TAU * turns
+                        + 0.032 * Math.sin(progress * Math.PI * 4 + strand * 1.3);
+                    const radius = TREE.radius * Math.pow(1 - h, 1.07) * 1.035 + 0.018;
+                    const x = Math.cos(angle) * radius;
+                    const z = Math.sin(angle) * radius;
+                    const y = TREE.bottomY + h * TREE.height;
+                    const current = projectPoint(x, y, z, camera, width, height);
+
+                    if (previous) {
+                        const depth = clamp(((previous.depth + current.depth) * .5 + 1.25) / 2.5);
+                        const breath = .88 + .12 * Math.sin(time * 1.42 + progress * 21 + strand * 1.9);
+                        const alpha = clamp((.24 + .58 * depth) * breath * (1 + pulseStrength * .16), 0, .88);
+                        context.globalAlpha = 1;
+                        context.beginPath();
+                        context.moveTo(previous.sx, previous.sy);
+                        context.lineTo(current.sx, current.sy);
+
+                        // Wide translucent under-stroke is a tiny white aura; the core stays a crisp line.
+                        context.strokeStyle = `rgba(218,246,255,${(alpha * .19).toFixed(4)})`;
+                        context.lineWidth = strand === 0 ? 4.8 : 4.1;
+                        context.stroke();
+
+                        context.strokeStyle = `rgba(255,255,255,${(alpha * .96).toFixed(4)})`;
+                        context.lineWidth = strand === 0 ? 1.32 : 1.04;
+                        context.stroke();
+                    }
+                    previous = current;
+                }
+            }
+            context.restore();
+        }
+
         function cameraSnapshot() {
             return {
                 yaw: camera.yaw,
@@ -2406,7 +2493,10 @@
                 let py = particle.y;
                 let pz = particle.z;
                 if (particle.kind === 'snow') {
-                    py = -1.28 + (((particle.baseY + 1.28 + time * particle.driftSpeed) % 3.83) + 3.83) % 3.83;
+                    const snowFloor = -1.28;
+                    const snowSpan = 3.83;
+                    py = snowFloor + snowSpan
+                        - ((((snowFloor + snowSpan - particle.baseY) + time * particle.driftSpeed) % snowSpan) + snowSpan) % snowSpan;
                     px += Math.sin(time * .54 + particle.phase) * particle.sway;
                     pz += Math.cos(time * .37 + particle.phase * .7) * particle.sway * .5;
                 } else if (particle.kind === 'motes') {
@@ -2447,6 +2537,8 @@
                 context.globalAlpha = alpha;
                 context.drawImage(glowSprites[particle.colorIndex], projection.sx - size / 2, projection.sy - size / 2, size, size);
             }
+
+            drawWhiteSpiralLines(context, time, pulseStrength);
 
             // The single strongest focal point: a glassy five-point star above the crown.
             const starAppear = smoothstep(0, 1, clamp((elapsed - 0.76) / 0.58));
@@ -2939,10 +3031,15 @@
 
         async function openPostcard() {
             if (openingInProgress || morphActive) return;
-            openingInProgress = true;
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             const recipientInput = document.getElementById('recipientName');
-            if (!recipientInput.value.trim()) recipientInput.value = 'kkk';
+            if (!recipientInput.value.trim()) {
+                recipientInput.classList.add('needs-name');
+                recipientInput.focus({ preventScroll: true });
+                showToast('先写下你的名字，再拆开明信片');
+                return;
+            }
+            openingInProgress = true;
             updateRecipientName();
             if (document.activeElement && typeof document.activeElement.blur === 'function') {
                 document.activeElement.blur();
@@ -2993,7 +3090,9 @@
         async function shareExperience() {
             const url = window.location.href.split('#')[0];
             const payload = {
-                title: `For ${getRecipientName()} · 极光启封`,
+                title: hasRecipientName()
+                    ? `For ${getRecipientName()} · 极光启封`
+                    : '极光启封 · 来自mio的圣诞明信片',
                 text: '你收到了来自mio的祝福。拆开这张会发光的圣诞明信片。',
                 url
             };
@@ -3032,7 +3131,6 @@
             requestAnimationFrame(() => recipientInput.select());
         });
         recipientInput.addEventListener('blur', () => {
-            if (!recipientInput.value.trim()) recipientInput.value = 'kkk';
             updateRecipientName();
         });
         recipientInput.addEventListener('keydown', (event) => {
@@ -3140,7 +3238,7 @@
 
         function downloadPNG() {
             if (!treeVisible) return;
-            saveCanvas('kkk-aurora-unsealed-' + params.seed, 'png');
+            saveCanvas('aurora-unsealed-' + params.seed, 'png');
             showToast('PNG 已生成');
         }
 
