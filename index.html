@@ -322,6 +322,65 @@
             letter-spacing: -.035em;
         }
 
+        .sleeve-recipient {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            max-width: 88%;
+            margin-top: 1px;
+            color: #62241f;
+            font: 500 clamp(30px, 8.2vw, 46px)/1.1 'Lora', 'Songti SC', 'STSong', serif;
+        }
+
+        .recipient-prefix {
+            flex: none;
+            transform: translateY(-1px);
+        }
+
+        .recipient-input {
+            width: 190px;
+            max-width: 54vw;
+            min-width: 72px;
+            padding: 2px 10px 5px;
+            border: 0;
+            border-bottom: 2px dashed rgba(98, 36, 31, .46);
+            border-radius: 10px 10px 6px 6px;
+            outline: none;
+            color: #62241f;
+            background: rgba(255, 249, 236, .22);
+            font: inherit;
+            line-height: 1.1;
+            text-align: center;
+            caret-color: #b7233e;
+            transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .recipient-input::selection {
+            color: #fff9ec;
+            background: #b7233e;
+        }
+
+        .recipient-input:focus {
+            outline: none;
+            border-bottom-color: #b7233e;
+            border-bottom-style: solid;
+            background: rgba(255, 249, 236, .62);
+            box-shadow: 0 0 0 4px rgba(255, 249, 236, .24), 0 8px 22px rgba(115, 27, 45, .12);
+        }
+
+        .recipient-edit-icon {
+            flex: none;
+            width: clamp(20px, 5vw, 26px);
+            height: clamp(20px, 5vw, 26px);
+            padding: 3px;
+            border-radius: 50%;
+            color: #8c2d39;
+            background: rgba(255, 249, 236, .30);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+            pointer-events: none;
+        }
+
         .sleeve-note {
             font-size: 13px;
             letter-spacing: .08em;
@@ -376,14 +435,16 @@
         .blessing {
             min-height: 1.65em;
             margin: 0;
+            max-width: calc(100vw - 24px);
             color: rgba(255, 255, 255, 0);
-            font: 400 clamp(17px, 2.3vw, 23px)/1.65 'Lora', 'Songti SC', 'STSong', serif;
-            letter-spacing: .035em;
+            font: 400 clamp(24px, 6vw, 38px)/1.45 'Lora', 'Songti SC', 'STSong', serif;
+            letter-spacing: .025em;
             text-align: center;
-            text-shadow: 0 0 22px rgba(255, 230, 109, 0), 0 2px 14px rgba(0, 0, 0, .36);
+            text-shadow: 0 0 22px rgba(255, 230, 109, 0), 0 3px 18px rgba(0, 0, 0, .30);
             opacity: 0;
-            transform: translateY(14px);
-            filter: blur(8px);
+            transform: translateY(22px) scale(.68);
+            transform-origin: 50% 50%;
+            filter: blur(11px);
             will-change: transform, opacity, filter;
         }
 
@@ -456,7 +517,7 @@
         }
 
         .postcard-gate.is-opening .blessing {
-            animation: blessingFloatIn 1.05s .86s cubic-bezier(.2, .8, .2, 1) both;
+            animation: blessingGlowGrow 2.15s .96s cubic-bezier(.17, .72, .22, 1) both;
         }
 
         .postcard-gate.is-opening .gate-footer {
@@ -504,10 +565,35 @@
             100% { transform: translateY(-5px) scale(1.012); }
         }
 
-        @keyframes blessingFloatIn {
-            0% { color: rgba(255, 255, 255, 0); opacity: 0; transform: translateY(20px); filter: blur(9px); text-shadow: 0 0 22px rgba(255, 230, 109, 0); }
-            55% { color: rgba(255, 250, 231, .96); opacity: 1; transform: translateY(-4px); filter: blur(0); text-shadow: 0 0 24px rgba(255, 230, 109, .48), 0 2px 14px rgba(0, 0, 0, .38); }
-            100% { color: rgba(255, 250, 231, .96); opacity: 1; transform: translateY(0); filter: blur(0); text-shadow: 0 0 24px rgba(255, 230, 109, .48), 0 2px 14px rgba(0, 0, 0, .38); }
+        @keyframes blessingGlowGrow {
+            0% {
+                color: rgba(255, 255, 255, 0);
+                opacity: 0;
+                transform: translateY(24px) scale(.68);
+                filter: blur(12px);
+                text-shadow: 0 0 8px rgba(255, 230, 109, 0);
+            }
+            34% {
+                color: rgba(255, 247, 220, .62);
+                opacity: .72;
+                transform: translateY(9px) scale(.84);
+                filter: blur(3.5px);
+                text-shadow: 0 0 12px rgba(255, 230, 109, .22), 0 2px 12px rgba(0, 0, 0, .20);
+            }
+            72% {
+                color: rgba(255, 250, 231, .98);
+                opacity: 1;
+                transform: translateY(-3px) scale(1.07);
+                filter: blur(0);
+                text-shadow: 0 0 28px rgba(255, 230, 109, .56), 0 0 12px rgba(92, 235, 255, .20), 0 3px 16px rgba(0, 0, 0, .34);
+            }
+            100% {
+                color: rgba(255, 252, 236, 1);
+                opacity: 1;
+                transform: translateY(0) scale(1.13);
+                filter: blur(0);
+                text-shadow: 0 0 32px rgba(255, 230, 109, .66), 0 0 15px rgba(92, 235, 255, .25), 0 4px 18px rgba(0, 0, 0, .38);
+            }
         }
 
         /* ───────────────────────── Full-screen morph layer ───────────────────────── */
@@ -1043,8 +1129,8 @@
             }
 
             .blessing {
-                font-size: clamp(16px, 4.6vw, 19px);
-                letter-spacing: .025em;
+                font-size: clamp(23px, 6.1vw, 27px);
+                letter-spacing: .018em;
             }
 
             .scene-brand h2 {
@@ -1117,14 +1203,18 @@
 
         <div class="postcard-stage">
             <div class="postcard-center">
-                <div id="postcardTrigger" class="postcard-wrap" role="button" tabindex="0" aria-label="未拆封的明信片。按回车、空格或轻触来拆开。">
+                <div id="postcardTrigger" class="postcard-wrap">
                     <canvas id="postcardCanvas" class="postcard-canvas" width="720" height="1100" role="img" aria-label="写有 For kkk 的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。"></canvas>
-                    <div class="postcard-sleeve" aria-hidden="true">
+                    <div class="postcard-sleeve">
                         <div class="sleeve-kicker">A little light for you</div>
                         <div class="sleeve-rule"></div>
                         <div class="wax-seal">M</div>
-                        <div class="sleeve-title">致 kkk</div>
-                        <div class="sleeve-note">来自 mio 的圣诞来信</div>
+                        <div class="sleeve-recipient">
+                            <span class="recipient-prefix">致</span>
+                            <input id="recipientName" class="recipient-input" type="text" value="kkk" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="收件人的名字，点按后输入名字">
+                            <svg class="recipient-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
+                        </div>
+                        <div class="sleeve-note">点名字，写下你的名字</div>
                         <div class="sleeve-open-hint">
                             <span class="tiny-star">✦</span>
                             <span>轻触拆封</span>
@@ -1243,7 +1333,7 @@
         <main class="canvas-area">
             <div class="scene-chrome">
                 <div class="scene-brand">
-                    <h2>For kkk</h2>
+                    <h2 id="sceneRecipientTitle">For kkk</h2>
                     <p>你收到了来自mio的祝福。</p>
                 </div>
                 <div class="chrome-actions">
@@ -1376,6 +1466,26 @@
             context.closePath();
         }
 
+        function getRecipientName() {
+            const input = document.getElementById('recipientName');
+            const clean = (input && input.value ? input.value : '').trim().replace(/\s+/g, ' ');
+            return clean || 'kkk';
+        }
+
+        function updateRecipientName() {
+            const input = document.getElementById('recipientName');
+            const rawLength = Array.from(input.value || '').length;
+            input.style.fontSize = rawLength > 9 ? '25px' : rawLength > 6 ? '31px' : '';
+            input.style.width = rawLength > 6 ? '230px' : '190px';
+            const recipient = getRecipientName();
+            drawPostcardArtwork();
+            const sceneTitle = document.getElementById('sceneRecipientTitle');
+            if (sceneTitle) sceneTitle.textContent = 'For ' + recipient;
+            const canvas = document.getElementById('postcardCanvas');
+            if (canvas) canvas.setAttribute('aria-label', `写有 For ${recipient} 的圣诞明信片，照片中的人戴着圣诞帽，卡片上的祝福来自 mio。`);
+            document.title = `For ${recipient} · 极光启封`;
+        }
+
         function drawPostcardArtwork() {
             const canvas = document.getElementById('postcardCanvas');
             const context = canvas.getContext('2d');
@@ -1457,9 +1567,15 @@
                 context.fillStyle = placeholder;
                 context.fillRect(photoX, photoY, photoW, photoH);
                 context.fillStyle = 'rgba(255,255,255,.75)';
-                context.font = '500 34px Lora, serif';
+                let placeholderSize = 34;
+                context.font = `500 ${placeholderSize}px Lora, "Songti SC", serif`;
+                const placeholderLabel = 'For ' + getRecipientName();
+                while (context.measureText(placeholderLabel).width > 590 && placeholderSize > 22) {
+                    placeholderSize -= 2;
+                    context.font = `500 ${placeholderSize}px Lora, "Songti SC", serif`;
+                }
                 context.textAlign = 'center';
-                context.fillText('For kkk', photoX + photoW / 2, photoY + photoH / 2);
+                context.fillText(placeholderLabel, photoX + photoW / 2, photoY + photoH / 2);
             }
             const bottomVeil = context.createLinearGradient(0, photoY + photoH * .62, 0, photoY + photoH);
             bottomVeil.addColorStop(0, 'rgba(6,23,43,0)');
@@ -1535,8 +1651,15 @@
             // Caption area.
             context.fillStyle = '#1b2430';
             context.textAlign = 'left';
-            context.font = '500 55px Lora, Georgia, serif';
-            context.fillText('For kkk', 49, 872);
+            const recipient = getRecipientName();
+            const captionLabel = 'For ' + recipient;
+            let captionSize = 55;
+            context.font = `500 ${captionSize}px Lora, "Songti SC", Georgia, serif`;
+            while (context.measureText(captionLabel).width > 610 && captionSize > 31) {
+                captionSize -= 2;
+                context.font = `500 ${captionSize}px Lora, "Songti SC", Georgia, serif`;
+            }
+            context.fillText(captionLabel, 49, 872);
 
             context.fillStyle = '#52616b';
             context.font = '500 24px Lora, "Songti SC", "STSong", serif';
@@ -1598,8 +1721,11 @@
 
         let particles = [];
         let glowSprites = [];
+        let solidSprites = [];
+        let solidHaloSprites = [];
         let paletteColors = [];
         let paletteRgb = [];
+        let solidRgb = [];
         let starSprite = null;
         let drawingContext = null;
         let mainCanvasElement = null;
@@ -1633,8 +1759,22 @@
         };
 
         let activePulse = null;
+        const solidQueue = [];
+        const morphSolidQueue = [];
         let openingInProgress = false;
         let openingTimers = [];
+
+        const SOLID_COLORS = [
+            '#ff174f', // cherry red
+            '#ffd000', // marigold
+            '#00d5ff', // electric cyan
+            '#7a4dff', // violet
+            '#ff7200', // tangerine
+            '#00e889', // emerald
+            '#ff2d95', // magenta
+            '#2f7dff', // ultramarine
+            '#fff8e7'  // warm ribbon white
+        ];
 
         // ───────────────────────── Sprite construction ─────────────────────────
 
@@ -1709,10 +1849,61 @@
             return sprite;
         }
 
+        function makeSolidBallSprite(hex) {
+            const rgb = hexToRgb(hex);
+            const sprite = document.createElement('canvas');
+            sprite.width = 80;
+            sprite.height = 80;
+            const c = sprite.getContext('2d');
+            const center = 40;
+            const radius = 35;
+            // The gradient is clipped entirely inside the ball: saturated color and spherical shading, zero halo.
+            const sphere = c.createRadialGradient(29, 27, 1, 36, 36, radius);
+            sphere.addColorStop(0.00, rgba(mixRgb(rgb, { r: 255, g: 255, b: 255 }, .28), 1));
+            sphere.addColorStop(0.18, rgba(mixRgb(rgb, { r: 255, g: 255, b: 255 }, .07), 1));
+            sphere.addColorStop(0.52, rgba(rgb, 1));
+            sphere.addColorStop(0.82, rgba({ r: rgb.r * .84, g: rgb.g * .84, b: rgb.b * .84 }, 1));
+            sphere.addColorStop(1.00, rgba({ r: rgb.r * .62, g: rgb.g * .62, b: rgb.b * .62 }, 1));
+            c.fillStyle = sphere;
+            c.beginPath();
+            c.arc(center, center, radius, 0, TAU);
+            c.fill();
+            // A tight lacquer highlight, still inside the silhouette and unrelated to glow.
+            const gloss = c.createRadialGradient(29, 25, 0, 29, 25, 8);
+            gloss.addColorStop(0, 'rgba(255,255,255,.52)');
+            gloss.addColorStop(.45, 'rgba(255,255,255,.18)');
+            gloss.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = gloss;
+            c.beginPath();
+            c.ellipse(29, 25, 8, 5.5, -.45, 0, TAU);
+            c.fill();
+            return sprite;
+        }
+
+        function makeSolidHaloSprite(hex) {
+            const rgb = hexToRgb(hex);
+            const sprite = document.createElement('canvas');
+            sprite.width = 128;
+            sprite.height = 128;
+            const c = sprite.getContext('2d');
+            const halo = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+            halo.addColorStop(0.00, rgba(rgb, .34));
+            halo.addColorStop(0.24, rgba(rgb, .25));
+            halo.addColorStop(0.48, rgba(rgb, .105));
+            halo.addColorStop(0.72, rgba(rgb, .030));
+            halo.addColorStop(1.00, rgba(rgb, 0));
+            c.fillStyle = halo;
+            c.fillRect(0, 0, 128, 128);
+            return sprite;
+        }
+
         function rebuildSprites() {
             paletteColors = [...params.colorPalette, '#4cecff', '#aa8cff', '#ff9f52', '#fffdf4'];
             paletteRgb = paletteColors.map(hexToRgb);
             glowSprites = paletteColors.map(makeGlowSprite);
+            solidRgb = SOLID_COLORS.map(hexToRgb);
+            solidSprites = SOLID_COLORS.map(makeSolidBallSprite);
+            solidHaloSprites = SOLID_COLORS.map(makeSolidHaloSprite);
             starSprite = makeStarSprite(params.colorPalette[1]);
         }
 
@@ -1730,7 +1921,7 @@
         }
 
         function pickOrnamentColor(index) {
-            const order = [2, 1, 3, 4, 5, 0, 2, 1, 3, 6];
+            const order = [0, 2, 1, 6, 3, 4, 5, 7, 2, 0, 6, 1];
             return order[index % order.length];
         }
 
@@ -1741,6 +1932,7 @@
                 twinkleSpeed: 0.8 + random() * 2.25,
                 twinkleDepth: kind === 'ornament' ? 0.50 : kind === 'needle' ? 0.24 : 0.34,
                 sample: random(),
+                solid: kind === 'ornament' || kind === 'gift' || kind === 'candy',
                 driftSpeed: 0.14 + random() * 0.24,
                 sway: 0.04 + random() * 0.12,
                 baseY: y,
@@ -1749,75 +1941,199 @@
             };
         }
 
+        function addGiftBoxParticles(cx, cz, floorY, boxWidth, boxHeight, boxDepth, boxColor, ribbonColor, count) {
+            const halfW = boxWidth * .5;
+            const halfD = boxDepth * .5;
+            const spacing = 0.036;
+            const halfBand = spacing * 0.58;
+            const addBead = (x, y, z, ribbon) => {
+                particles.push(createParticle(
+                    x + random(-0.0022, 0.0022),
+                    y + random(-0.0022, 0.0022),
+                    z + random(-0.0022, 0.0022),
+                    'gift',
+                    ribbon ? ribbonColor : boxColor,
+                    0.044 + random() * 0.004,
+                    1,
+                    0.11 + random() * 0.12
+                ));
+            };
+
+            const addFrontOrBack = (z, normal) => {
+                const columns = Math.max(6, Math.round(boxWidth / spacing) + 1);
+                const rows = Math.max(5, Math.round(boxHeight / spacing) + 1);
+                for (let row = 0; row < rows; row++) {
+                    const v = row / (rows - 1);
+                    const y = floorY + boxHeight * v;
+                    for (let column = 0; column < columns; column++) {
+                        const u = column / (columns - 1);
+                        const x = cx + lerp(-halfW, halfW, u);
+                        const ribbon = Math.abs(x - cx) < halfBand || Math.abs(y - (floorY + boxHeight * .52)) < halfBand;
+                        addBead(x, y, z + normal * random(0.001, 0.0035), ribbon);
+                    }
+                }
+            };
+
+            const addSide = (x, normal) => {
+                const columns = Math.max(5, Math.round(boxDepth / spacing) + 1);
+                const rows = Math.max(5, Math.round(boxHeight / spacing) + 1);
+                for (let row = 0; row < rows; row++) {
+                    const v = row / (rows - 1);
+                    const y = floorY + boxHeight * v;
+                    for (let column = 0; column < columns; column++) {
+                        const u = column / (columns - 1);
+                        const z = cz + lerp(-halfD, halfD, u);
+                        const ribbon = Math.abs(z - cz) < halfBand || Math.abs(y - (floorY + boxHeight * .52)) < halfBand;
+                        addBead(x + normal * random(0.001, 0.0035), y, z, ribbon);
+                    }
+                }
+            };
+
+            addFrontOrBack(cz + halfD, 1);
+            addFrontOrBack(cz - halfD, -1);
+            addSide(cx - halfW, -1);
+            addSide(cx + halfW, 1);
+
+            const topColumns = Math.max(5, Math.round(boxWidth / spacing) + 1);
+            const topRows = Math.max(5, Math.round(boxDepth / spacing) + 1);
+            for (let row = 0; row < topRows; row++) {
+                const v = row / (topRows - 1);
+                const z = cz + lerp(-halfD, halfD, v);
+                for (let column = 0; column < topColumns; column++) {
+                    const u = column / (topColumns - 1);
+                    const x = cx + lerp(-halfW, halfW, u);
+                    const ribbon = Math.abs(x - cx) < halfBand || Math.abs(z - cz) < halfBand;
+                    addBead(x, floorY + boxHeight + random(0.001, 0.0035), z, ribbon);
+                }
+            }
+        }
+
+        function addCandyCaneParticles(cx, cz, floorY, scale, flip, count) {
+            const stemHeight = 0.322 * scale;
+            const hookRadius = 0.094 * scale;
+            const stemCount = Math.max(18, Math.round(count * 0.54));
+            const hookCount = count - stemCount;
+
+            for (let index = 0; index < stemCount; index++) {
+                const progress = index / Math.max(1, stemCount - 1);
+                const colorIndex = Math.floor(index / 4.2) % 2 === 0 ? 0 : 8;
+                const particle = createParticle(
+                    cx + random(-0.004, 0.004),
+                    floorY + stemHeight * progress,
+                    cz + random(-0.018, 0.018),
+                    'candy',
+                    colorIndex,
+                    0.047 * scale + random() * 0.006,
+                    1,
+                    random() * 0.10
+                );
+                particles.push(particle);
+            }
+
+            const hookCenterY = floorY + stemHeight;
+            for (let index = 0; index < hookCount; index++) {
+                const progress = index / Math.max(1, hookCount - 1);
+                const angle = Math.PI - progress * (Math.PI + 0.34);
+                const localX = hookRadius + Math.cos(angle) * hookRadius;
+                const globalIndex = stemCount + index;
+                const colorIndex = Math.floor(globalIndex / 4.2) % 2 === 0 ? 0 : 8;
+                const particle = createParticle(
+                    cx + flip * localX + random(-0.004, 0.004),
+                    hookCenterY + Math.sin(angle) * hookRadius,
+                    cz + random(-0.018, 0.018),
+                    'candy',
+                    colorIndex,
+                    0.047 * scale + random() * 0.006,
+                    1,
+                    random() * 0.12
+                );
+                particles.push(particle);
+            }
+        }
+
         function buildParticles() {
             particles = [];
             const effectiveBase = width < 620 ? params.particleCount * 0.86 : params.particleCount;
             const targetCount = Math.max(1500, Math.round(effectiveBase));
 
-            const ornamentCount = Math.round(72 * targetCount / 3600);
-            const garlandCount = Math.round(targetCount * 0.115);
-            const trunkCount = Math.round(105 * targetCount / 3600);
-            const groundCount = Math.round(82 * targetCount / 3600);
-            const snowCount = Math.round(92 * targetCount / 3600);
-            const moteCount = Math.round(44 * targetCount / 3600);
+            const ornamentCount = Math.round(52 * targetCount / 3600);
+            const garlandCount = Math.round(targetCount * 0.085);
+            const trunkCount = Math.round(82 * targetCount / 3600);
+            const groundCount = Math.round(48 * targetCount / 3600);
+            const snowCount = Math.round(78 * targetCount / 3600);
+            const moteCount = Math.round(36 * targetCount / 3600);
             const fixedOthers = ornamentCount + garlandCount + trunkCount + groundCount + snowCount + moteCount;
             const needleCount = Math.max(700, targetCount - fixedOthers);
 
-            const tierCount = 5.25;
-
-            // Needles: a layered conical phyllotaxis field.
+            // Needles: nine overlapping, gently twisted branch skirts.
+            // Each skirt runs from an inner upper attachment to a wider, slightly drooping outer tip,
+            // leaving a clean scalloped silhouette instead of a noisy filled cone.
+            const tierCount = 9;
             for (let index = 0; index < needleCount; index++) {
-                const h = 1 - Math.sqrt(1 - random());
-                const y = TREE.bottomY + h * TREE.height;
-                const tierPosition = h * tierCount;
-                const withinTier = tierPosition - Math.floor(tierPosition);
-                const skirt = 1 - 0.16 * withinTier;
-                const coneRadius = TREE.radius * Math.pow(1 - h, 0.93) * skirt;
-                const shell = random() < 0.84
-                    ? 0.76 + 0.24 * Math.sqrt(random())
-                    : Math.pow(random(), 0.52);
-                const radius = coneRadius * shell;
-                const angle = index * GOLDEN_ANGLE + 0.12 * Math.sin(index * 0.017 + params.seed * 0.01) + random(-0.13, 0.13);
-                const x = Math.cos(angle) * radius + random(-0.022, 0.022);
-                const z = Math.sin(angle) * radius + random(-0.022, 0.022);
-                const size = 0.044 + Math.pow(random(), 2.35) * 0.084 + (random() < 0.10 ? 0.018 : 0);
+                const tierIndex = Math.min(tierCount - 1, Math.floor(Math.pow(random(), 1.32) * tierCount));
+                const tipHeight = 0.018 + tierIndex * 0.113;
+                const nextTipHeight = tierIndex < tierCount - 1 ? 0.018 + (tierIndex + 1) * 0.113 : 1.034;
+                const droop = clamp((nextTipHeight - tipHeight) * 0.87, 0.070, 0.101);
+                const radialProgress = Math.pow(random(), 0.58);
+                const angle = index * GOLDEN_ANGLE + tierIndex * 0.43 + radialProgress * 0.22
+                    + 0.055 * Math.sin(radialProgress * Math.PI * 2 + tierIndex * 1.6)
+                    + random(-0.045, 0.045);
+                const tipRadius = TREE.radius * Math.pow(1 - tipHeight, 1.07);
+                const ruffledEdge = 1 + 0.026 * Math.sin(angle * 8 + tierIndex * 1.35) * radialProgress;
+                const radius = tipRadius * Math.pow(radialProgress, 0.88) * ruffledEdge * (0.948 + random() * 0.052);
+                const x = Math.cos(angle) * radius + random(-0.010, 0.010);
+                const z = Math.sin(angle) * radius + random(-0.010, 0.010);
+                const yNorm = tipHeight + droop * Math.pow(1 - radialProgress, 1.18);
+                const y = TREE.bottomY + yNorm * TREE.height + random(-0.008, 0.008);
+                const size = 0.039 + Math.pow(random(), 2.42) * 0.074
+                    + (radialProgress > 0.80 && random() < 0.18 ? 0.012 : 0);
                 const colorIndex = pickNeedleColor();
-                const alpha = kindAlpha('needle') * (0.70 + random() * 0.48);
-                particles.push(createParticle(x, y + random(-0.022, 0.022), z, 'needle', colorIndex, size, alpha, 0.06 + h * 0.43 + random() * 0.15));
+                const alpha = kindAlpha('needle') * (0.72 + random() * 0.42) * (0.88 + radialProgress * 0.15);
+                particles.push(createParticle(x, y, z, 'needle', colorIndex, size, alpha, 0.04 + tipHeight * 0.45 + random() * 0.10));
             }
 
             // Helical light ribbons wrapping the surface.
-            const strands = 5;
+            const strands = 3;
             for (let index = 0; index < garlandCount; index++) {
                 const strand = index % strands;
                 const repeatsPerStrand = Math.max(1, Math.ceil(garlandCount / strands));
                 const progress = (Math.floor(index / strands) + random()) / repeatsPerStrand;
                 const h = clamp(progress, 0.015, 0.975);
-                const angle = strand * TAU / strands + h * TAU * 3.15 + 0.085 * Math.sin(h * 11.0 + strand * 1.7) + random(-0.025, 0.025);
-                const radius = TREE.radius * Math.pow(1 - h, 0.95) * 0.985 + random(-0.018, 0.018);
+                const angle = strand * TAU / strands + h * TAU * 2.78 + 0.070 * Math.sin(h * 10.5 + strand * 1.7) + random(-0.021, 0.021);
+                const radius = TREE.radius * Math.pow(1 - h, 1.07) * 0.985 + random(-0.014, 0.014);
                 const x = Math.cos(angle) * radius;
                 const z = Math.sin(angle) * radius;
                 const y = TREE.bottomY + h * TREE.height + random(-0.017, 0.017);
-                const strandColors = [1, 2, 3, 1, 5];
+                const strandColors = [1, 2, 3];
                 const colorIndex = random() < 0.22 ? 6 : strandColors[strand % strandColors.length];
-                const size = 0.060 + random() * 0.070;
+                const size = 0.052 + random() * 0.058;
                 const alpha = kindAlpha('garland') * (0.72 + random() * 0.34);
                 particles.push(createParticle(x, y, z, 'garland', colorIndex, size, alpha, 0.24 + h * 0.40 + random() * 0.11));
             }
 
             // Emissive spherical ornaments: larger cores and broader centered halos.
             for (let index = 0; index < ornamentCount; index++) {
-                const h = 0.035 + Math.pow(random(), 0.88) * 0.845;
+                const h = 0.065 + Math.pow(random(), 0.90) * 0.805;
                 const angle = index * GOLDEN_ANGLE + 0.26 * Math.sin(index * 1.73 + params.seed);
-                const radius = TREE.radius * Math.pow(1 - h, 0.94) * (0.925 + random() * 0.07);
+                const radius = TREE.radius * Math.pow(1 - h, 1.07) * (0.895 + random() * 0.070);
                 const x = Math.cos(angle) * radius;
                 const z = Math.sin(angle) * radius;
                 const y = TREE.bottomY + h * TREE.height;
                 const colorIndex = pickOrnamentColor(index + Math.floor(random() * 3));
-                const size = 0.180 + Math.pow(random(), 1.50) * 0.165;
-                const alpha = kindAlpha('ornament') * (0.88 + random() * 0.16);
+                const size = 0.124 + random() * 0.008;
+                const alpha = 0.994 + random() * 0.006;
                 particles.push(createParticle(x, y, z, 'ornament', colorIndex, size, alpha, 0.45 + random() * 0.25));
             }
+
+            // Solid, high-saturation ground decorations built from the same spherical particles.
+            const decorFloorY = TREE.bottomY - 0.375;
+            const decorScale = targetCount / 3600;
+            addGiftBoxParticles(-0.61, 0.39, decorFloorY, 0.285, 0.225, 0.235, 0, 8, Math.max(72, Math.round(120 * decorScale)));
+            addGiftBoxParticles(0.63, 0.37, decorFloorY, 0.310, 0.270, 0.250, 2, 6, Math.max(80, Math.round(138 * decorScale)));
+            addGiftBoxParticles(0.31, 0.69, decorFloorY, 0.205, 0.165, 0.185, 3, 1, Math.max(52, Math.round(84 * decorScale)));
+            addGiftBoxParticles(-0.34, 0.68, decorFloorY, 0.225, 0.185, 0.195, 4, 2, Math.max(58, Math.round(92 * decorScale)));
+            addCandyCaneParticles(-0.86, 0.32, decorFloorY, 1.00, 1, Math.max(40, Math.round(56 * decorScale)));
+            addCandyCaneParticles(0.87, 0.24, decorFloorY, 1.02, -1, Math.max(40, Math.round(56 * decorScale)));
 
             // Warm trunk particles.
             for (let index = 0; index < trunkCount; index++) {
@@ -1835,12 +2151,12 @@
             // Reflective light pool beneath the tree.
             for (let index = 0; index < groundCount; index++) {
                 const angle = random(TAU);
-                const radius = 0.15 + Math.sqrt(random()) * TREE.radius * 1.22;
+                const radius = 0.15 + Math.sqrt(random()) * TREE.radius * 0.92;
                 const x = Math.cos(angle) * radius;
                 const z = Math.sin(angle) * radius;
                 const y = TREE.bottomY - 0.39 + random(-0.025, 0.025);
                 const colorIndex = [0, 1, 2, 3][Math.floor(random() * 4)];
-                const size = 0.060 + random() * 0.105;
+                const size = 0.052 + random() * 0.085;
                 const alpha = kindAlpha('ground') * (0.62 + random() * 0.48);
                 particles.push(createParticle(x, y, z, 'ground', colorIndex, size, alpha, random() * 0.18));
             }
@@ -1878,7 +2194,7 @@
                 case 'garland': return 0.56;
                 case 'ornament': return 0.88;
                 case 'trunk': return 0.42;
-                case 'ground': return 0.16;
+                case 'ground': return 0.125;
                 case 'snow': return 0.54;
                 default: return 0.46;
             }
@@ -2078,6 +2394,7 @@
                 }
             }
 
+            solidQueue.length = 0;
             context.globalCompositeOperation = 'lighter';
             for (let index = 0; index < particles.length; index++) {
                 const particle = particles[index];
@@ -2115,6 +2432,14 @@
                     const delta = (distance - pulseRadius) / pulseBand;
                     boost = Math.exp(-delta * delta * 2.3) * pulseStrength;
                 }
+                if (particle.solid) {
+                    const solidAlpha = clamp(particle.alpha * appear * (.82 + .18 * depthWave));
+                    const solidSize = particle.size * projection.scale * appear * (1 + boost * .055);
+                    if (solidSize > 0.20) {
+                        solidQueue.push({ particle, projection, size: solidSize, alpha: solidAlpha });
+                    }
+                    continue;
+                }
                 const alpha = clamp(particle.alpha * twinkle * depthAlpha * appear * (1 + boost * 0.24));
                 if (alpha <= 0.004) continue;
                 const size = particle.size * projection.scale * params.glowSize * appear * (1 + boost * 0.34);
@@ -2128,9 +2453,39 @@
             if (starAppear > 0.002) {
                 const starProjection = projectPoint(0, TREE.bottomY + TREE.height + 0.27, 0, camera, width, height);
                 const starPulse = .93 + .07 * Math.sin(time * 1.9);
-                const starSize = 0.92 * starProjection.scale * params.glowSize * starAppear * starPulse * (1 + pulseStrength * .08);
+                const starSize = 0.84 * starProjection.scale * params.glowSize * starAppear * starPulse * (1 + pulseStrength * .08);
                 context.globalAlpha = clamp(.94 * starAppear);
                 context.drawImage(starSprite, starProjection.sx - starSize / 2, starProjection.sy - starSize / 2, starSize, starSize);
+            }
+
+            // Only tree baubles receive a very small same-color halo behind their opaque sphere.
+            for (let index = 0; index < solidQueue.length; index++) {
+                const item = solidQueue[index];
+                if (item.particle.kind !== 'ornament') continue;
+                const haloSize = item.size * 2.0;
+                context.globalAlpha = item.alpha * .68;
+                context.drawImage(
+                    solidHaloSprites[item.particle.colorIndex],
+                    item.projection.sx - haloSize / 2,
+                    item.projection.sy - haloSize / 2,
+                    haloSize,
+                    haloSize
+                );
+            }
+
+            // Opaque pass: lacquered baubles, gift-beads and candy canes use saturated color with no halo.
+            context.globalCompositeOperation = 'source-over';
+            solidQueue.sort((a, b) => a.projection.depth - b.projection.depth);
+            for (let index = 0; index < solidQueue.length; index++) {
+                const item = solidQueue[index];
+                context.globalAlpha = item.alpha;
+                context.drawImage(
+                    solidSprites[item.particle.colorIndex],
+                    item.projection.sx - item.size / 2,
+                    item.projection.sy - item.size / 2,
+                    item.size,
+                    item.size
+                );
             }
 
             context.restore();
@@ -2428,6 +2783,7 @@
             context.setTransform(morphCanvas._dpr, 0, 0, morphCanvas._dpr, 0, 0);
             context.clearRect(0, 0, vw, vh);
             paintNightBackground(context, vw, vh, now / 1000 + 2.3, paletteRgb[0]);
+            morphSolidQueue.length = 0;
             context.globalCompositeOperation = 'lighter';
 
             const localDuration = Math.max(0.55, morphDuration / 1000 - 0.58);
@@ -2463,7 +2819,7 @@
                 const x = inv * inv * morph.sx + 2 * inv * eased * midX + eased * eased * targetX;
                 const y = inv * inv * morph.sy + 2 * inv * eased * midY + eased * eased * targetY;
                 const colorMix = smoothstep(.05, .91, eased);
-                const targetRgb = paletteRgb[particle.colorIndex];
+                const targetRgb = particle.solid ? solidRgb[particle.colorIndex] : paletteRgb[particle.colorIndex];
                 const particleRgb = mixRgb({ r: morph.r, g: morph.g, b: morph.b }, targetRgb, colorMix);
 
                 // Pointillist source dots carry the photo's own colors as the card lifts apart.
@@ -2476,14 +2832,31 @@
                     context.fill();
                 }
 
-                // The centered spherical glow materializes around each flying particle.
-                const glowMix = smoothstep(.22, .94, eased);
-                if (glowMix > .006) {
-                    const twinkle = .86 + .14 * Math.sin(now * .002 * particle.twinkleSpeed + particle.phase);
-                    const size = particle.size * targetProjection.scale * params.glowSize * (.58 + .42 * glowMix) * (1 + arc * .23);
-                    const alpha = clamp(glowMix * particle.alpha * twinkle * (1.02 - easeInOutCubic(local) * .02));
-                    context.globalAlpha = alpha;
-                    context.drawImage(glowSprites[particle.colorIndex], x - size / 2, y - size / 2, size, size);
+                if (particle.solid) {
+                    // Solid baubles and ground decorations condense without any halo.
+                    const solidMix = smoothstep(.30, .96, eased);
+                    if (solidMix > .006) {
+                        const size = particle.size * targetProjection.scale * (.50 + .50 * solidMix) * (1 + arc * .08);
+                        morphSolidQueue.push({
+                            colorIndex: particle.colorIndex,
+                            halo: particle.kind === 'ornament',
+                            x,
+                            y,
+                            size,
+                            depth: targetProjection.depth,
+                            alpha: clamp(solidMix)
+                        });
+                    }
+                } else {
+                    // The centered spherical glow materializes around each flying light particle.
+                    const glowMix = smoothstep(.22, .94, eased);
+                    if (glowMix > .006) {
+                        const twinkle = .86 + .14 * Math.sin(now * .002 * particle.twinkleSpeed + particle.phase);
+                        const size = particle.size * targetProjection.scale * params.glowSize * (.58 + .42 * glowMix) * (1 + arc * .23);
+                        const alpha = clamp(glowMix * particle.alpha * twinkle * (1.02 - easeInOutCubic(local) * .02));
+                        context.globalAlpha = alpha;
+                        context.drawImage(glowSprites[particle.colorIndex], x - size / 2, y - size / 2, size, size);
+                    }
                 }
             }
 
@@ -2493,9 +2866,37 @@
                 const projection = projectPoint(0, TREE.bottomY + TREE.height + 0.27, 0, morphTargetCamera, canvasWidth, canvasHeight);
                 const starX = rect.left + projection.sx;
                 const starY = rect.top + projection.sy;
-                const size = .92 * projection.scale * params.glowSize * starProgress;
+                const size = .84 * projection.scale * params.glowSize * starProgress;
                 context.globalAlpha = .94 * starProgress;
                 context.drawImage(starSprite, starX - size / 2, starY - size / 2, size, size);
+            }
+
+            for (let index = 0; index < morphSolidQueue.length; index++) {
+                const item = morphSolidQueue[index];
+                if (!item.halo) continue;
+                const haloSize = item.size * 2.0;
+                context.globalAlpha = item.alpha * .68;
+                context.drawImage(
+                    solidHaloSprites[item.colorIndex],
+                    item.x - haloSize / 2,
+                    item.y - haloSize / 2,
+                    haloSize,
+                    haloSize
+                );
+            }
+
+            context.globalCompositeOperation = 'source-over';
+            morphSolidQueue.sort((a, b) => a.depth - b.depth);
+            for (let index = 0; index < morphSolidQueue.length; index++) {
+                const item = morphSolidQueue[index];
+                context.globalAlpha = item.alpha;
+                context.drawImage(
+                    solidSprites[item.colorIndex],
+                    item.x - item.size / 2,
+                    item.y - item.size / 2,
+                    item.size,
+                    item.size
+                );
             }
 
             context.restore();
@@ -2540,6 +2941,9 @@
             if (openingInProgress || morphActive) return;
             openingInProgress = true;
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            const recipientInput = document.getElementById('recipientName');
+            if (!recipientInput.value.trim()) recipientInput.value = 'kkk';
+            updateRecipientName();
             if (document.activeElement && typeof document.activeElement.blur === 'function') {
                 document.activeElement.blur();
             }
@@ -2552,7 +2956,7 @@
             gate.classList.remove('is-dissolving', 'is-open');
             void gate.offsetWidth;
             gate.classList.add('is-opening');
-            const dissolveDelay = REDUCE_MOTION ? 1550 : 3900;
+            const dissolveDelay = REDUCE_MOTION ? 2400 : 5900;
             const timer = setTimeout(() => {
                 if (!postcardArtReady) {
                     drawPostcardArtwork();
@@ -2582,13 +2986,14 @@
             document.getElementById('gestureHint').classList.remove('is-hidden');
             window.scrollTo({ top: 0, behavior: 'instant' });
             const trigger = document.getElementById('postcardTrigger');
-            trigger.focus({ preventScroll: true });
+            const recipientInput = document.getElementById('recipientName');
+            if (recipientInput) recipientInput.focus({ preventScroll: true });
         }
 
         async function shareExperience() {
             const url = window.location.href.split('#')[0];
             const payload = {
-                title: 'For kkk · 极光启封',
+                title: `For ${getRecipientName()} · 极光启封`,
                 text: '你收到了来自mio的祝福。拆开这张会发光的圣诞明信片。',
                 url
             };
@@ -2618,9 +3023,31 @@
             }
         }
 
-        // Bind opening triggers early; p5 setup runs after this inline script during load.
-        document.getElementById('postcardTrigger').addEventListener('click', openPostcard);
+        // Bind the editable recipient and opening triggers early; p5 setup runs during load.
+        const recipientInput = document.getElementById('recipientName');
+        recipientInput.addEventListener('click', (event) => event.stopPropagation());
+        recipientInput.addEventListener('pointerdown', (event) => event.stopPropagation());
+        recipientInput.addEventListener('input', updateRecipientName);
+        recipientInput.addEventListener('focus', () => {
+            requestAnimationFrame(() => recipientInput.select());
+        });
+        recipientInput.addEventListener('blur', () => {
+            if (!recipientInput.value.trim()) recipientInput.value = 'kkk';
+            updateRecipientName();
+        });
+        recipientInput.addEventListener('keydown', (event) => {
+            event.stopPropagation();
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                recipientInput.blur();
+            }
+        });
+        document.getElementById('postcardTrigger').addEventListener('click', (event) => {
+            if (event.target && event.target.closest && event.target.closest('#recipientName')) return;
+            openPostcard();
+        });
         document.getElementById('postcardTrigger').addEventListener('keydown', (event) => {
+            if (event.target && event.target.closest && event.target.closest('#recipientName')) return;
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 openPostcard();
